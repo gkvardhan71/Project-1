@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About | Hello World</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6.5rem 1rem 2rem;
+      overflow-x: hidden;
+      color: #f8fafc;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at 16% 18%, rgba(255, 204, 112, 0.34), transparent 25rem),
+        radial-gradient(circle at 86% 28%, rgba(75, 210, 255, 0.34), transparent 24rem),
+        radial-gradient(circle at 44% 86%, rgba(255, 94, 148, 0.26), transparent 26rem),
+        linear-gradient(135deg, #121826 0%, #241c47 48%, #0b3d4f 100%);
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+      background-size: 54px 54px;
+      mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.9), transparent 82%);
+    }
+
+    nav {
+      position: fixed;
+      top: 1.25rem;
+      left: 50%;
+      z-index: 3;
+      display: flex;
+      gap: 0.45rem;
+      padding: 0.45rem;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 999px;
+      background: rgba(10, 15, 30, 0.45);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.24);
+      backdrop-filter: blur(18px);
+      transform: translateX(-50%);
+    }
+
+    nav a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 2.45rem;
+      padding: 0 1rem;
+      color: rgba(248, 250, 252, 0.72);
+      font-size: 0.92rem;
+      font-weight: 800;
+      text-decoration: none;
+      border-radius: 999px;
+      transition: background 180ms ease, color 180ms ease, transform 180ms ease;
+    }
+
+    nav a:hover {
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.12);
+      transform: translateY(-1px);
+    }
+
+    nav a[aria-current="page"] {
+      color: #102033;
+      background: #f8fafc;
+    }
+
+    main {
+      width: min(92vw, 860px);
+      padding: clamp(2rem, 6vw, 4.5rem);
+      position: relative;
+      isolation: isolate;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: 28px;
+      background: rgba(10, 15, 30, 0.42);
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.38);
+      backdrop-filter: blur(22px);
+    }
+
+    main::before {
+      content: "";
+      position: absolute;
+      inset: 14px;
+      z-index: -1;
+      border-radius: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .eyebrow {
+      color: #73e2ff;
+      font-size: 0.82rem;
+      font-weight: 900;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      max-width: 12ch;
+      margin-top: 0.7rem;
+      font-size: clamp(3.2rem, 9vw, 6.8rem);
+      line-height: 0.92;
+      letter-spacing: 0;
+      text-wrap: balance;
+      text-shadow: 0 14px 34px rgba(0, 0, 0, 0.35);
+    }
+
+    p {
+      max-width: 42rem;
+      margin-top: 1.45rem;
+      color: rgba(248, 250, 252, 0.78);
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      line-height: 1.7;
+    }
+
+    .tiles {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.9rem;
+      margin-top: 2rem;
+    }
+
+    .tile {
+      min-height: 8rem;
+      padding: 1.15rem;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .tile strong {
+      display: block;
+      margin-bottom: 0.5rem;
+      color: #ffffff;
+      font-size: 1rem;
+    }
+
+    .tile span {
+      color: rgba(248, 250, 252, 0.7);
+      font-size: 0.95rem;
+      line-height: 1.55;
+    }
+
+    @media (max-width: 720px) {
+      .tiles {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 560px) {
+      body {
+        padding-top: 5.75rem;
+      }
+
+      nav {
+        width: calc(100vw - 2rem);
+      }
+
+      nav a {
+        flex: 1;
+        padding: 0 0.55rem;
+      }
+
+      main {
+        border-radius: 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav aria-label="Main navigation">
+    <a href="hello-world.html">Home</a>
+    <a href="about.html" aria-current="page">About</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+
+  <main>
+    <div class="eyebrow">About this start</div>
+    <h1>Small page, big sparkle.</h1>
+    <p>This little site began with the most famous first message on the web: Hello World. The goal is simple, friendly, and a bit fancy, with enough polish to feel like a proper beginning.</p>
+
+    <section class="tiles" aria-label="Site highlights">
+      <div class="tile">
+        <strong>Clean</strong>
+        <span>Three simple pages, easy links, and no extra setup.</span>
+      </div>
+      <div class="tile">
+        <strong>Bright</strong>
+        <span>Soft color, glassy surfaces, and a lively visual style.</span>
+      </div>
+      <div class="tile">
+        <strong>Ready</strong>
+        <span>Open the files directly and keep building from here.</span>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
